@@ -6,6 +6,8 @@ Ebru is the Turkish craft of marbling: colour is thrown on a bath of thickened w
 comb, and lifted off on a sheet of paper. Each bath gives one print. Here six traditional patterns are made step by step, and you can make your
 own. Made with [Daedala](https://github.com/metavert-io/daedala) and worked out live in the browser with WebGPU.
 
+https://github.com/user-attachments/assets/e068aabb-bdf3-4efb-b219-4d332aba23cd
+
 **See it live** at [demos.metavert.io/ebru](https://demos.metavert.io/ebru/index.html), in a browser with WebGPU, and more about it at
 [metavert.io/3dweb/ebru](https://metavert.io/3dweb/ebru).
 
