@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/e068aabb-bdf3-4efb-b219-4d332aba23cd
 **See it live** at [demos.metavert.io/ebru](https://demos.metavert.io/ebru/index.html), in a browser with WebGPU, and more about it at
 [metavert.io/3dweb/ebru](https://metavert.io/3dweb/ebru).
 
-**The patterns**, about a minute each: *battal* with *gelgit* and nightingales' nests, *taraklı* (combed), *şal* (shawl), *hatip* (hearts, clover,
+**The patterns**, one to two minutes each: *battal* with *gelgit* and nightingales' nests, *taraklı* (combed), *şal* (shawl), *hatip* (hearts, clover,
 pinwheels), *lale* (tulips) and *papatya* (daisies). Each ends with the paper laid, drawn off over the edge of the tray and turned over.
 
 **Make your own:** shake a brush, let single drops fall, draw a needle or a comb through them, and lay the paper. Then save the print as a
