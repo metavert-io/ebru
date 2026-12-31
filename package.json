@@ -1,0 +1,25 @@
+{
+  "name": "ebru",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turkish marbling: colour thrown on a bath, drawn with needle and comb, lifted off on paper. Watch six patterns made, or make your own, live in the browser. Made with Daedala.",
+  "license": "MIT",
+  "homepage": "https://metavert.io/3dweb/ebru",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite web",
+    "build": "vite build web",
+    "test": "node --test test/",
+    "still": "node scripts/still.mjs"
+  },
+  "dependencies": {
+    "daedala": "github:metavert-io/daedala#0d3136d8edc2ff28c541feffb46819d53a2155dc"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "7.3.8"
+  }
+}
