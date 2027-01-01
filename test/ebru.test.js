@@ -6,7 +6,8 @@ import { TRAY, FILM, MOST, LAYERS, TAP, STROKE, LINE, COMB } from '../web/src/ma
 import { PIECES } from '../web/src/pieces.js';
 import { lay, toolAt } from '../web/src/score.js';
 import { sheetAt, place, withPaper, SHEET, LENGTH, FLOOR, RIM, WALL } from '../web/src/sheet.js';
-import { SHAKE, NEEDLE, RAKE, DRIP, PAPER, replay, toLink, fromLink } from '../web/src/own.js';
+import { nearOf, dragOf, passes, pieces, stepsOf, STEP } from '../web/src/press.js';
+import { opsOf, SHAKE, NEEDLE, RAKE, DRIP, PAPER, replay, toLink, fromLink } from '../web/src/own.js';
 
 test('the paper never jumps, never stretches, and never goes through the bath, the tray or the table', () => {
   const n = 17, Q = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) Q.push([(i / (n - 1) - .5) * SHEET.w, (j / (n - 1) - .5) * SHEET.h]);
@@ -27,4 +28,16 @@ test('a link holds the whole piece, and what is cut short or made up is refused'
   const deeds = [{ k: SHAKE, t: .5, colour: 2, at: [.05, -.1], seed: 1234 }, { k: DRIP, t: 1.2, colour: 6, at: [0, 0], seed: 9, r: 300 }, { k: NEEDLE, t: 2, path: [[0, -.1, 0], [.2, -.05, .02], [.5, .1, .01]] }, { k: RAKE, t: 3, path: [[0, -.2, 0], [1, .2, 0]] }, { k: PAPER, t: 6 }], link = await toLink(deeds), back = await fromLink(link);
   assert.equal(back.length, 5); assert.match(link, /^[A-Za-z0-9_-]+$/); back.forEach((e, i) => { const w = deeds[i]; assert.equal(e.k, w.k); assert.ok(Math.abs(e.t - w.t) < .02); if (w.at) assert.ok(e.colour === w.colour && e.seed === w.seed && e.at.every((v, j) => Math.abs(v - w.at[j]) < 1e-4)); if (w.path) e.path.forEach((p, j) => p.forEach((v, c) => assert.ok(Math.abs(v - w.path[j][c]) < 1e-4))); });
   assert.deepEqual(await toLink(back), link); assert.ok(replay(back).sheet > 0); await assert.rejects(fromLink(link.slice(0, link.length >> 1))); await assert.rejects(fromLink('AAAA'));
+});
+
+test('pressure: the middle is the hand it always was, harder pulls wider, and a link keeps it', async () => {
+  assert.equal(nearOf(.5), .0075); assert.equal(dragOf(.5), 1); assert.equal(stepsOf(.5) * STEP, .045); for (let p = 0; p < 1; p += .05) assert.ok(nearOf(p + .05) > nearOf(p) && dragOf(p + .05) >= dragOf(p) && stepsOf(p + .05) >= stepsOf(p));
+  const path = [[0, -.2, 0], [.3, -.08, .01], [.6, .05, .02], [1, .2, 0]], hard = [.1, .9, .6, .3].map(p => Math.round(p * 254) / 254), plain = k => opsOf({ k, t: 1, path }), even = k => opsOf({ k, t: 1, path: path.map(q => [...q, .5]) }), bare = o => o.map(({ done, ...q }) => q);
+  for (const k of [NEEDLE, RAKE]) assert.deepEqual(bare(plain(k)), bare(even(k))); assert.equal(plain(RAKE).length, 1);
+  // laid over each other, the comb's passes come to as much as was pressed, everywhere
+  const steps = [3, 5, 5, 8, 2, 4, 4, 9, 9, 2, 6], sum = steps.map(() => 0); for (const q of passes(steps)) for (let i = q.from; i < q.to; i++) sum[i] += q.steps; assert.deepEqual(sum, steps);
+  const light = pieces(0, 0, .01, 0, 0), all = light.reduce((s, o) => s + o.x1 - o.x, 0); assert.ok(Math.abs(all - .01 * dragOf(0)) < 1e-9, `${all}`);
+  const deeds = [{ k: SHAKE, t: .5, colour: 2, at: [.05, -.1], seed: 1234, press: hard[1] }, { k: NEEDLE, t: 2, path: path.map((q, i) => [...q, hard[i]]) }, { k: RAKE, t: 4, path: path.map((q, i) => [q[0], q[1], 0, hard[3 - i]]) }], link = await toLink(deeds), back = await fromLink(link);
+  assert.equal(back[0].press, hard[1]); back.slice(1).forEach((e, i) => e.path.forEach((q, j) => assert.equal(q[3], deeds[i + 1].path[j][3]))); assert.equal(await toLink(back), link); await assert.rejects(fromLink(link.slice(0, link.length >> 1)));
+  const R = replay(back), m = createMarbleList({ tray: FILM.tray, most: MOST }); for (let t = 0; t < R.length; t += .1) lay(m, R, t, d => d.r); assert.equal(m.count, back.flatMap(opsOf).reduce((s, o) => s + (o.kind === TAP ? o.drops.length + 1 : 1), 0));
 });

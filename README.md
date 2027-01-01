@@ -14,7 +14,9 @@ https://github.com/user-attachments/assets/e068aabb-bdf3-4efb-b219-4d332aba23cd
 **The patterns**, one to two minutes each: *battal* with *gelgit* and nightingales' nests, *taraklı* (combed), *şal* (shawl), *hatip* (hearts, clover,
 pinwheels), *lale* (tulips) and *papatya* (daisies). Each ends with the paper laid, drawn off over the edge of the tray and turned over.
 
-**Make your own:** shake a brush, let single drops fall, draw a needle or a comb through them, and lay the paper. Then save the print as a
+**Make your own:** shake a brush, let single drops fall, draw a needle or a comb through them, and lay the paper. How hard you press counts:
+a pen's own pressure is used, and with a mouse or a finger there is a slider from light to firm (or the `[` and `]` keys). How much more a firm hand
+moves is chosen by eye, not measured. Then save the print as a
 picture, watch it being made again, or copy a link that replays it from the first drop. The link holds the piece itself: the page has no
 server and sends nothing anywhere.
 
