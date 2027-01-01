@@ -14,11 +14,27 @@ https://github.com/user-attachments/assets/e068aabb-bdf3-4efb-b219-4d332aba23cd
 **The patterns**, one to two minutes each: *battal* with *gelgit* and nightingales' nests, *taraklı* (combed), *şal* (shawl), *hatip* (hearts, clover,
 pinwheels), *lale* (tulips) and *papatya* (daisies). Each ends with the paper laid, drawn off over the edge of the tray and turned over.
 
-**Make your own:** shake a brush, let single drops fall, draw a needle or a comb through them, and lay the paper. How hard you press counts:
-a pen's own pressure is used, and with a mouse or a finger there is a slider from light to firm (or the `[` and `]` keys). How much more a firm hand
-moves is chosen by eye, not measured. Then save the print as a
+**Make your own:** shake a brush, let single drops fall, draw a needle or a comb through them, and lay the paper. Then save the print as a
 picture, watch it being made again, or copy a link that replays it from the first drop. The link holds the piece itself: the page has no
 server and sends nothing anywhere.
+
+### How hard you press
+
+![The needle drawn four times down the tray: a fine line on the left, wider pulls to the right of it, and last a stroke that swells and thins again](media/pressure.jpg)
+
+The needle drawn lightly, evenly and firmly, and last by a pen that swells and thins within one stroke.
+
+| Tool | Light | Firm |
+|---|---|---|
+| Needle | a fine line | a wide, deep pull |
+| Comb | short waves | long ones; it can change during a pass |
+| Brush | fewer, smaller drops, close together | more and bigger ones, thrown wider |
+| Dropper | a small drop | a big one (holding longer makes it bigger too) |
+
+- **With a pen** that senses pressure, its own is used. While it draws, a resting palm is left out: once a pen has come near, fingers work the
+  buttons but not the bath, until a new bath is started.
+- **With a mouse or a finger** there is a slider from light to firm, or the `[` and `]` keys. With a pen the slider shifts its whole range.
+- A ring shows how far the tool will reach (not for the comb), and a copied link keeps the pressure. Older links still work.
 
 ## What is worked out
 
@@ -30,7 +46,7 @@ server and sends nothing anywhere.
 | The paper: it bends one way at a time, never stretches, and never passes through the bath, the tray or the table (tested) | `web/src/sheet.js` |
 | The light in the bath, the colour's shadow on the tray's floor, the wet print drying | `web/src/scene.wgsl` |
 
-Chosen by eye, not worked out: the colours, how far each drop spreads, how quickly the film runs, the speed of the hand, and how the paper
+Chosen by eye, not worked out: the colours, how much more a firm hand moves than a light one, how far each drop spreads, how quickly the film runs, the speed of the hand, and how the paper
 bends. The order of the steps follows written Turkish sources and a film of a class ([CREDITS.md](CREDITS.md)). Nobody is in the picture: the
 tools move by themselves.
 
@@ -73,11 +89,13 @@ npm test            # the checks that need no graphics card
 ```
 
 `npm run still -- OUT.jpg lale end` takes a picture of any second of any pattern, and `npm run still -- make` plays through "Make your own" with a
-real pointer (macOS, with Chrome).
+real pointer (macOS, with Chrome). `npm run still -- press OUT` and `npm run still -- palm` do the same for pressure and for a palm beside a pen.
 
 ## Known limits
 
 - It has been tried in Chrome on one Mac mini (M6). It has not been tried in Safari, on a phone or on a slower laptop.
+- Pens have been tried only as simulated ones, a palm on the screen included, not yet with an Apple Pencil or another real pen. An iPad needs
+  iPadOS 26 or later for WebGPU.
 - A replayed link is the same piece, but not to the last dot: in the runs tried, up to 1% of the print's dots clearly differed.
 - The film is taken as at rest five seconds after the last drop, sooner than a real one would be.
 - A small drop let fall alone on a bare bath comes out smaller than it should. On a covered bath it does not matter.
